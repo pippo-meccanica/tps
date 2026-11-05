@@ -12,7 +12,7 @@ studenti.forEach(alunno => {
     <div style="border: 2px solid #333; padding: 15px; border-radius: 8px; width: 200px;">
       <h3 style="margin-top:0;">${alunno.nome} ${alunno.cognome}</h3>
       <p><b>Età:</b> ${alunno.eta}</p>
-      <p><b>Sport:</b> ${alunno.sport.tipo1}, ${alunno.sport.tipo2}</p>
+      <p><b>Sport:</b> ${alunno.sport."tipo1"}, ${alunno.sport."tipo2"}</p>
     </div>
   `;
 });
