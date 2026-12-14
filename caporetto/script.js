@@ -29,10 +29,30 @@ function caricaJSON(file, callback) {
 }
 
 // Caricamento dati generali
+// Caricamento dati generali
 caricaJSON("dati1GM.json", function(dati) {
 
-    document.getElementById("datiGenerali").textContent =
-        JSON.stringify(dati, null, 2);
+    let contenitore = document.getElementById("datiGenerali");
+
+    contenitore.innerHTML = "";
+
+    for (let chiave in dati) {
+
+        let div = document.createElement("div");
+
+        div.className = "card";
+
+        let titolo = document.createElement("h3");
+        titolo.textContent = chiave;
+
+        let testo = document.createElement("p");
+        testo.textContent = dati[chiave];
+
+        div.appendChild(titolo);
+        div.appendChild(testo);
+
+        contenitore.appendChild(div);
+    }
 });
 
 // Caricamento perdite
