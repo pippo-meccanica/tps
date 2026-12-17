@@ -6,17 +6,18 @@
   <title>Prima Guerra Mondiale e Battaglia di Caporetto</title>
   <style>
     /* =========================================================================
-       STILE MINIMALISTA E DIDATTICO (CSS PURO, NESSUNA LIBRERIA ESTERNA)
+       STILE SEMPLICE, PULITO E RESPONSIVE (CSS PURO)
        ========================================================================= */
     :root {
-      --bg: #f4f5f7;
+      --bg: #f4f6f8;
       --surface: #ffffff;
       --text: #1f2933;
       --muted: #52606d;
       --border: #d9e2ec;
-      --primary: #2f4858;      /* Blu scuro / grigioverde sobrio */
-      --accent: #9b2c2c;       /* Rosso mattone per i dettagli */
+      --primary: #243b4a;   /* Blu scuro richiesto */
+      --accent: #9b2226;    /* Rosso richiesto */
       --bar-bg: #e6ecf1;
+      --ok: #1b6b3a;
     }
 
     * {
@@ -30,61 +31,63 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 40px;
+      padding-bottom: 36px;
     }
 
-    /* Intestazione semplice */
+    /* Intestazione blu scuro con bordo rosso */
     header {
       background-color: var(--primary);
       color: #ffffff;
-      padding: 20px 16px;
       text-align: center;
-      border-bottom: 4px solid var(--accent);
+      padding: 22px 16px;
+      border-bottom: 5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
     header h1 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
+      margin-bottom: 4px;
     }
 
     header p {
-      font-size: 0.9rem;
-      opacity: 0.85;
-      margin-top: 4px;
+      font-size: 0.92rem;
+      opacity: 0.9;
     }
 
     /* Contenitore principale responsive */
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 20px auto;
       padding: 0 16px;
     }
 
-    /* Menu a 3 schede (Tab) */
+    /* Barra di navigazione a 3 schede */
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
       flex: 1;
-      min-width: 140px;
+      min-width: 150px;
       padding: 12px 16px;
-      background: var(--surface);
+      background-color: var(--surface);
+      color: var(--primary);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
       font-weight: 600;
-      color: var(--primary);
       cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
       transition: all 0.2s ease;
     }
 
     .tab-btn:hover {
-      border-color: var(--primary);
       background-color: #edf2f5;
+      border-color: var(--primary);
     }
 
     .tab-btn.active {
@@ -93,7 +96,7 @@
       border-color: var(--primary);
     }
 
-    /* Sezioni (mostrate/nascoste tramite classe .active) */
+    /* Pannelli delle schede */
     .tab-panel {
       display: none;
     }
@@ -102,13 +105,14 @@
       display: block;
     }
 
-    /* Card pulite con bordi sottili */
+    /* Schede bianche con ombre leggere */
     .card {
-      background: var(--surface);
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
+      border-radius: 10px;
+      padding: 18px 20px;
       margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
     .card h2 {
@@ -120,28 +124,33 @@
     }
 
     .card h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     /* Griglie responsive */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
     }
 
     /* Box numerici (KPI) */
     .stat-box {
-      background: #f8fafc;
+      background-color: #f8fafc;
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       border-radius: 6px;
@@ -160,10 +169,38 @@
     }
 
     .stat-value {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       color: var(--text);
       margin-top: 4px;
+    }
+
+    /* Tabella responsive per le battaglie */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f0f4f8;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
     }
 
     /* Liste pulite */
@@ -182,10 +219,10 @@
       border-bottom: none;
     }
 
-    /* Controlli di form (combo-box, list-box, bottoni) */
+    /* Controlli di form (combo-box, list-box, pulsanti) */
     label.control-label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--primary);
       margin-bottom: 6px;
@@ -194,7 +231,7 @@
     select {
       width: 100%;
       padding: 10px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: 1px solid #b0bec5;
       border-radius: 6px;
       background-color: #ffffff;
@@ -220,12 +257,13 @@
       flex: 1;
       padding: 9px 12px;
       background-color: #ffffff;
-      border: 1px solid var(--primary);
       color: var(--primary);
+      border: 1px solid var(--primary);
       border-radius: 6px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .btn-nav:hover:not(:disabled) {
@@ -238,7 +276,7 @@
       cursor: not-allowed;
     }
 
-    /* Barre visive in CSS puro */
+    /* Barre di progresso CSS */
     .bar-row {
       margin-bottom: 12px;
     }
@@ -262,7 +300,7 @@
       height: 100%;
       background-color: var(--primary);
       border-radius: 4px;
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
     }
 
     .bar-fill.accent {
@@ -274,7 +312,7 @@
       background-color: #f8fafc;
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 16px;
     }
 
@@ -289,115 +327,119 @@
       margin-bottom: 8px;
     }
 
-    /* Piccolo box di stato XHR in basso */
-    .xhr-status-box {
-      margin-top: 24px;
-      background-color: #edf2f7;
+    /* Barra di stato in basso */
+    .status-bar {
+      margin-top: 22px;
+      background-color: #e9eff4;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 10px 14px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--primary);
       text-align: center;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    .ok-check {
-      color: #22663a;
-      font-weight: 700;
+    .status-ok {
+      color: var(--ok);
     }
   </style>
 </head>
 <body>
 
-  <!-- INTESTAZIONE SEMPLICE -->
+  <!-- INTESTAZIONE -->
   <header>
     <h1>Prima Guerra Mondiale e Battaglia di Caporetto</h1>
-    <p>Scheda storica interattiva alimentata con XMLHttpRequest e file JSON</p>
+    <p>Web app storica interattiva • Dati aggregati dinamicamente via XMLHttpRequest</p>
   </header>
 
   <main class="container">
 
     <!-- MENU A 3 SCHEDE -->
     <nav class="tabs" aria-label="Sezioni">
-      <button class="tab-btn active" data-tab="tab-panoramica">1. Panoramica 1GM</button>
-      <button class="tab-btn" data-tab="tab-perdite">2. Perdite</button>
-      <button class="tab-btn" data-tab="tab-caporetto">3. Caporetto 1917</button>
+      <button type="button" class="tab-btn active" data-tab="tab-panoramica">1. Panoramica 1GM</button>
+      <button type="button" class="tab-btn" data-tab="tab-perdite">2. Perdite</button>
+      <button type="button" class="tab-btn" data-tab="tab-caporetto">3. Caporetto 1917</button>
     </nav>
 
     <!-- =====================================================================
-         SCHEDA 1: PANORAMICA 1GM (da dati1GM.json)
+         SCHEDA 1: PANORAMICA 1GM (dati1GM.json)
          ===================================================================== -->
     <section id="tab-panoramica" class="tab-panel active">
       <div class="card">
         <h2>Informazioni Generali</h2>
-        <div id="panoramica-info" class="grid-2">
-          <!-- Popolato da dati1GM.json -->
-        </div>
+        <div id="panoramica-info" class="grid-2"></div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2>Alleanze</h2>
-          <div id="panoramica-alleanze">
-            <!-- Popolato da dati1GM.json -->
-          </div>
+          <div id="panoramica-alleanze"></div>
         </div>
-
         <div class="card">
           <h2>Conseguenze</h2>
-          <div id="panoramica-conseguenze">
-            <!-- Popolato da dati1GM.json -->
-          </div>
+          <div id="panoramica-conseguenze"></div>
         </div>
       </div>
 
       <div class="card">
         <h2>Battaglie Principali</h2>
-        <ul id="panoramica-battaglie" class="clean-list">
-          <!-- Popolato da dati1GM.json -->
-        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Battaglia</th>
+                <th>Anno</th>
+                <th>Luogo</th>
+                <th>Risultato</th>
+              </tr>
+            </thead>
+            <tbody id="panoramica-battaglie"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         SCHEDA 2: PERDITE (da morti1GM.json)
+         SCHEDA 2: PERDITE (morti1GM.json)
          ===================================================================== -->
     <section id="tab-perdite" class="tab-panel">
       <div class="card">
-        <h2>Totali Generali della Guerra</h2>
-        <div id="perdite-totali" class="grid-4">
-          <!-- Popolato da morti1GM.json -->
-        </div>
+        <h2>Statistiche Generali della Guerra</h2>
+        <div id="perdite-totali" class="grid-3"></div>
       </div>
 
       <div class="card">
-        <h2>Analisi per Nazione</h2>
-        <label class="control-label" for="select-paese">Scegli un paese (Combo-box):</label>
-        <select id="select-paese">
-          <!-- Popolato dinamicamente con "Tutti i paesi" + ogni singolo paese -->
-        </select>
-
-        <div id="paese-stats" class="grid-4" style="margin-top: 16px;">
-          <!-- Numeri dinamici -->
+        <h2>Analisi Dinamica per Alleanza e Paese</h2>
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div>
+            <label class="control-label" for="select-alleanza">Filtra per alleanza:</label>
+            <select id="select-alleanza">
+              <option value="TUTTE">Tutte le alleanze</option>
+              <option value="Intesa">Intesa</option>
+              <option value="Potenze centrali">Potenze centrali</option>
+            </select>
+          </div>
+          <div>
+            <label class="control-label" for="select-paese">Seleziona un paese:</label>
+            <select id="select-paese"></select>
+          </div>
         </div>
 
-        <h3 style="margin-top: 16px;">Barre Visive di Confronto</h3>
-        <div id="paese-bars">
-          <!-- Barre CSS dinamiche -->
-        </div>
+        <div id="paese-stats" class="grid-4" style="margin-bottom: 16px;"></div>
+
+        <h3>Barre di Confronto</h3>
+        <div id="paese-bars"></div>
       </div>
     </section>
 
     <!-- =====================================================================
-         SCHEDA 3: CAPORETTO 1917 (da cronologia_caporetto.json)
+         SCHEDA 3: CAPORETTO 1917 (cronologia_caporetto.json)
          ===================================================================== -->
     <section id="tab-caporetto" class="tab-panel">
       <div class="card">
-        <h2>Quadro della Battaglia</h2>
-        <div id="caporetto-info" class="grid-2">
-          <!-- Popolato da cronologia_caporetto.json -->
-        </div>
+        <h2>Informazioni Generali sulla Battaglia</h2>
+        <div id="caporetto-info" class="grid-2"></div>
       </div>
 
       <div class="card">
@@ -405,95 +447,73 @@
         <div class="grid-2">
           <div>
             <label class="control-label" for="listbox-tappe">Seleziona una tappa (List-box):</label>
-            <select id="listbox-tappe" size="8">
-              <!-- Popolato dinamicamente con le 8 tappe -->
-            </select>
+            <select id="listbox-tappe" size="8"></select>
             <div class="btn-group">
               <button type="button" id="btn-prev" class="btn-nav">← Precedente</button>
               <button type="button" id="btn-next" class="btn-nav">Successiva →</button>
             </div>
           </div>
-
-          <div id="tappa-dettaglio" class="stage-box">
-            <!-- Dettagli della tappa selezionata -->
-          </div>
+          <div id="tappa-dettaglio" class="stage-box"></div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h2>Perdite Umane Italiane</h2>
-          <ul id="caporetto-perdite-umane" class="clean-list">
-            <!-- Popolato da cronologia_caporetto.json -->
-          </ul>
+          <h2>Perdite Umane e Materiali Italiane</h2>
+          <div id="caporetto-perdite"></div>
         </div>
-
         <div class="card">
-          <h2>Perdite Materiali Italiane</h2>
-          <ul id="caporetto-perdite-materiali" class="clean-list">
-            <!-- Popolato da cronologia_caporetto.json -->
-          </ul>
+          <h2>Conseguenze della Battaglia</h2>
+          <ul id="caporetto-conseguenze" class="clean-list"></ul>
         </div>
       </div>
     </section>
 
-    <!-- PICCOLO BOX DI STATO XMLHttpRequest -->
-    <footer class="xhr-status-box" id="xhr-status-box">
-      Caricamento dati con XMLHttpRequest in corso...
+    <!-- BARRA DI STATO CARICAMENTO JSON -->
+    <footer class="status-bar" id="status-bar">
+      Caricamento dati JSON in corso...
     </footer>
 
   </main>
 
   <!-- =========================================================================
-       LOGICA JAVASCRIPT PURA (COMMENTATA IN ITALIANO PER USO DIDATTICO)
+       LOGICA JAVASCRIPT PURA (SENZA LIBRERIE ESTERNE)
        ========================================================================= -->
   <script>
     // -------------------------------------------------------------------------
-    // 1. DEFINIZIONE DEI 3 FILE JSON IN MEMORIA
-    //    Vengono trasformati in Blob URL locali così XMLHttpRequest funziona
-    //    subito ovunque (anche aprendo il file direttamente) senza errori CORS.
+    // 1. DATASET JSON INCORPORATI (FALLBACK SICURO PER QUALSIASI BROWSER/SANDBOX)
     // -------------------------------------------------------------------------
-    const JSON_FILES = {
-      "dati1GM.json": {
-        "evento": {
-          "nome": "Prima Guerra Mondiale",
-          "inizio": "28 luglio 1914",
-          "fine": "11 novembre 1918",
-          "durata": "4 anni, 3 mesi e 14 giorni",
-          "causa_immediata": "Assassinio dell'arciduca Francesco Ferdinando",
-          "luogo": "Europa, Africa, Asia e Medio Oriente"
-        },
-        "alleanze": {
-          "triplice_intesa": [
-            "Francia",
-            "Regno Unito",
-            "Russia",
-            "Italia (dal 1915)",
-            "Stati Uniti (dal 1917)"
-          ],
-          "potenze_centrali": [
-            "Germania",
-            "Austria-Ungheria",
-            "Impero Ottomano",
-            "Bulgaria"
-          ]
-        },
-        "battaglie_principali": [
-          { "nome": "Battaglia della Marna", "anno": 1914, "luogo": "Francia", "risultato": "Arresto dell'avanzata tedesca" },
-          { "nome": "Battaglia di Verdun", "anno": 1916, "luogo": "Francia", "risultato": "Vittoria difensiva francese" },
-          { "nome": "Battaglia della Somme", "anno": 1916, "luogo": "Francia", "risultato": "Gravissime perdite per entrambi gli schieramenti" },
-          { "nome": "Battaglia di Caporetto", "anno": 1917, "luogo": "Italia", "risultato": "Sconfitta italiana contro gli austro-tedeschi" },
-          { "nome": "Battaglia di Vittorio Veneto", "anno": 1918, "luogo": "Italia", "risultato": "Vittoria italiana contro l'Austria-Ungheria" }
-        ],
-        "conseguenze": {
-          "vittime": "Circa 15-20 milioni tra militari e civili",
-          "trattato_di_versailles": "28 giugno 1919",
-          "imperi_crollati": ["Impero tedesco", "Impero austro-ungarico", "Impero russo", "Impero ottomano"],
-          "nuovi_stati": ["Polonia", "Cecoslovacchia", "Austria", "Ungheria", "Jugoslavia"]
-        }
+    const FALLBACK_DATI_1GM = {
+      "evento": {
+        "nome": "Prima Guerra Mondiale",
+        "inizio": "28 luglio 1914",
+        "fine": "11 novembre 1918",
+        "durata": "4 anni, 3 mesi e 14 giorni",
+        "causa_immediata": "Assassinio dell'arciduca Francesco Ferdinando",
+        "luogo": "Europa, Africa, Asia e Medio Oriente"
       },
+      "alleanze": {
+        "triplice_intesa": ["Francia", "Regno Unito", "Russia", "Italia (dal 1915)", "Stati Uniti (dal 1917)"],
+        "potenze_centrali": ["Germania", "Austria-Ungheria", "Impero Ottomano", "Bulgaria"]
+      },
+      "battaglie_principali": [
+        { "nome": "Battaglia della Marna", "anno": 1914, "luogo": "Francia", "risultato": "Arresto dell'avanzata tedesca" },
+        { "nome": "Battaglia di Verdun", "anno": 1916, "luogo": "Francia", "risultato": "Vittoria difensiva francese" },
+        { "nome": "Battaglia della Somme", "anno": 1916, "luogo": "Francia", "risultato": "Gravissime perdite per entrambi gli schieramenti" },
+        { "nome": "Battaglia di Caporetto", "anno": 1917, "luogo": "Italia", "risultato": "Sconfitta italiana contro gli austro-tedeschi" },
+        { "nome": "Battaglia di Vittorio Veneto", "anno": 1918, "luogo": "Italia", "risultato": "Vittoria italiana contro l'Austria-Ungheria" }
+      ],
+      "conseguenze": {
+        "vittime": "Circa 15-20 milioni tra militari e civili",
+        "trattato_di_versailles": "28 giugno 1919",
+        "imperi_crollati": ["Impero tedesco", "Impero austro-ungarico", "Impero russo", "Impero ottomano"],
+        "nuovi_stati": ["Polonia", "Cecoslovacchia", "Austria", "Ungheria", "Jugoslavia"],
+        "conseguenza_storica": "Creazione delle condizioni che contribuirono allo scoppio della Seconda Guerra Mondiale"
+      }
+    };
 
-      "morti1GM.json": {
+    const FALLBACK_MORTI_1GM = {
+      "prima_guerra_mondiale": {
         "statistiche_generali": {
           "soldati_mobilitati": 65038810,
           "soldati_morti": 8528831,
@@ -503,163 +523,116 @@
           "totale_morti_stimato": 21500000
         },
         "paesi": [
-          { "nome": "Germania", "alleanza": "Potenze centrali", "mobilitati": 11000000, "morti": 1773700, "feriti": 4216058, "prigionieri_dispersi": 1152800 },
-          { "nome": "Francia", "alleanza": "Intesa", "mobilitati": 8410000, "morti": 1357800, "feriti": 4266000, "prigionieri_dispersi": 537000 },
-          { "nome": "Russia", "alleanza": "Intesa", "mobilitati": 12000000, "morti": 1700000, "feriti": 4950000, "prigionieri_dispersi": 2500000 },
-          { "nome": "Italia", "alleanza": "Intesa", "mobilitati": 5615000, "morti": 650000, "feriti": 947000, "prigionieri_dispersi": 600000 },
-          { "nome": "Regno Unito e Impero britannico", "alleanza": "Intesa", "mobilitati": 8904467, "morti": 908371, "feriti": 2090212, "prigionieri_dispersi": 191652 },
-          { "nome": "Austria-Ungheria", "alleanza": "Potenze centrali", "mobilitati": 7800000, "morti": 1200000, "feriti": 3620000, "prigionieri_dispersi": 2200000 },
-          { "nome": "Stati Uniti", "alleanza": "Intesa", "mobilitati": 4355000, "morti": 116516, "feriti": 204002, "prigionieri_dispersi": 4500 },
-          { "nome": "Impero Ottomano", "alleanza": "Potenze centrali", "mobilitati": 2850000, "morti": 325000, "feriti": 400000, "prigionieri_dispersi": 250000 },
-          { "nome": "Bulgaria", "alleanza": "Potenze centrali", "mobilitati": 1200000, "morti": 87500, "feriti": 152390, "prigionieri_dispersi": 27029 }
+          { "nome": "Germania", "alleanza": "Potenze centrali", "soldati_mobilitati": 11000000, "morti": 1773700, "feriti": 4216058, "prigionieri_dispersi": 1152800 },
+          { "nome": "Francia", "alleanza": "Intesa", "soldati_mobilitati": 8410000, "morti": 1357800, "feriti": 4266000, "prigionieri_dispersi": 537000 },
+          { "nome": "Russia", "alleanza": "Intesa", "soldati_mobilitati": 12000000, "morti": 1700000, "feriti": 4950000, "prigionieri_dispersi": 2500000 },
+          { "nome": "Italia", "alleanza": "Intesa", "soldati_mobilitati": 5615000, "morti": 650000, "feriti": 947000, "prigionieri_dispersi": 600000 },
+          { "nome": "Regno Unito e Impero britannico", "alleanza": "Intesa", "soldati_mobilitati": 8904467, "morti": 908371, "feriti": 2090212, "prigionieri_dispersi": 191652 },
+          { "nome": "Austria-Ungheria", "alleanza": "Potenze centrali", "soldati_mobilitati": 7800000, "morti": 1200000, "feriti": 3620000, "prigionieri_dispersi": 2200000 },
+          { "nome": "Stati Uniti", "alleanza": "Intesa", "soldati_mobilitati": 4355000, "morti": 116516, "feriti": 204002, "prigionieri_dispersi": 4500 },
+          { "nome": "Impero Ottomano", "alleanza": "Potenze centrali", "soldati_mobilitati": 2850000, "morti": 325000, "feriti": 400000, "prigionieri_dispersi": 250000 },
+          { "nome": "Bulgaria", "alleanza": "Potenze centrali", "soldati_mobilitati": 1200000, "morti": 87500, "feriti": 152390, "prigionieri_dispersi": 27029 }
         ]
-      },
-
-      "cronologia_caporetto.json": {
-        "periodo": "24 ottobre 1917 - 9 novembre 1917 (17 giorni)",
-        "nome_alternativo": "Dodicesima battaglia dell'Isonzo",
-        "comandanti": {
-          "italia": ["Luigi Cadorna", "Luigi Capello"],
-          "austro_tedeschi": ["Otto von Below", "Svetozar Boroević"]
-        },
-        "cronologia_movimenti": [
-          {
-            "data": "24 ottobre 1917",
-            "luogo": "Plezzo, Tolmino e Caporetto",
-            "movimento": "Inizio dell'offensiva austro-tedesca",
-            "azione": "Bombardamento con artiglieria e gas tossici, seguito dall'attacco della fanteria",
-            "risultato": "Sfondamento di diversi settori italiani"
-          },
-          {
-            "data": "25 ottobre 1917",
-            "luogo": "Valle dell'Isonzo",
-            "movimento": "Avanzata delle truppe austro-tedesche",
-            "azione": "Superamento di numerose posizioni difensive italiane",
-            "risultato": "Disgregazione di reparti della 2ª Armata"
-          },
-          {
-            "data": "26 ottobre 1917",
-            "luogo": "Caporetto e Valli del Natisone",
-            "movimento": "Avanzata verso le retrovie italiane",
-            "azione": "Aggiramento delle difese e interruzione delle comunicazioni",
-            "risultato": "Ritirata italiana sempre più difficile"
-          },
-          {
-            "data": "27 ottobre 1917",
-            "luogo": "Cividale del Friuli",
-            "movimento": "Avanzata nemica verso la pianura friulana",
-            "azione": "Ripiegamento delle truppe italiane",
-            "risultato": "Perdita di importanti posizioni"
-          },
-          {
-            "data": "28 ottobre 1917",
-            "luogo": "Udine",
-            "movimento": "Ingresso delle forze austro-tedesche",
-            "azione": "Abbandono della città da parte dei comandi italiani",
-            "risultato": "Perdita del principale centro di comando italiano nella zona"
-          },
-          {
-            "data": "29-31 ottobre 1917",
-            "luogo": "Tagliamento",
-            "movimento": "Ripiegamento italiano verso ovest",
-            "azione": "Tentativo di organizzare una nuova linea difensiva",
-            "risultato": "Attraversamento del fiume da parte di numerosi reparti"
-          },
-          {
-            "data": "1-4 novembre 1917",
-            "luogo": "Pianura veneta e Monte Grappa",
-            "movimento": "Ritirata verso il Piave",
-            "azione": "Riorganizzazione delle difese italiane",
-            "risultato": "Preparazione della resistenza"
-          },
-          {
-            "data": "6-9 novembre 1917",
-            "luogo": "Fiume Piave",
-            "movimento": "Completamento del ripiegamento",
-            "azione": "Consolidamento delle nuove linee difensive",
-            "risultato": "Stabilizzazione del fronte italiano"
-          }
-        ],
-        "perdite_italiane": {
-          "morti": 10000,
-          "feriti": 30000,
-          "prigionieri": 265000,
-          "dispersi_e_sbandati": "Decine di migliaia"
-        },
-        "perdite_materiali": {
-          "pezzi_artiglieria": 5000,
-          "fucili": 300000,
-          "mitragliatrici": 3000
-        }
       }
     };
 
-    // Variabili globali dove salveremo i dati ricevuti con XMLHttpRequest
-    let dati1GM = null;
-    let morti1GM = null;
-    let cronologiaCaporetto = null;
-
-    // Stato di caricamento dei 3 file per il box di stato in basso
-    const statoCaricamento = {
-      "dati1GM.json": false,
-      "morti1GM.json": false,
-      "cronologia_caporetto.json": false
+    const FALLBACK_CAPORETTO = {
+      "battaglia_caporetto": {
+        "nome_alternativo": "Dodicesima battaglia dell'Isonzo",
+        "periodo": { "inizio": "24 ottobre 1917", "fine_della_ritirata": "9 novembre 1917", "durata_giorni": 17 },
+        "eserciti": {
+          "italia": { "comandante_supremo": "Luigi Cadorna", "comandante_seconda_armata": "Luigi Capello", "armata_principale": "2ª Armata" },
+          "austro_tedeschi": { "comandante_14_armata": "Otto von Below", "comandante_austro_ungarico": "Svetozar Boroević", "strategia": "Attacco concentrato, infiltrazione e aggiramento delle linee italiane" }
+        },
+        "cronologia_movimenti": [
+          { "data": "24 ottobre 1917", "luogo": "Plezzo, Tolmino e Caporetto", "movimento": "Inizio dell'offensiva austro-tedesca", "azione": "Bombardamento con artiglieria e gas tossici, seguito dall'attacco della fanteria", "risultato": "Sfondamento di diversi settori italiani" },
+          { "data": "25 ottobre 1917", "luogo": "Valle dell'Isonzo", "movimento": "Avanzata delle truppe austro-tedesche", "azione": "Superamento di numerose posizioni difensive italiane", "risultato": "Disgregazione di reparti della 2ª Armata" },
+          { "data": "26 ottobre 1917", "luogo": "Caporetto e Valli del Natisone", "movimento": "Avanzata verso le retrovie italiane", "azione": "Aggiramento delle difese e interruzione delle comunicazioni", "risultato": "Ritirata italiana sempre più difficile" },
+          { "data": "27 ottobre 1917", "luogo": "Cividale del Friuli", "movimento": "Avanzata nemica verso la pianura friulana", "azione": "Ripiegamento delle truppe italiane", "risultato": "Perdita di importanti posizioni" },
+          { "data": "28 ottobre 1917", "luogo": "Udine", "movimento": "Ingresso delle forze austro-tedesche", "azione": "Abbandono della città da parte dei comandi italiani", "risultato": "Perdita del principale centro di comando italiano nella zona" },
+          { "data": "29-31 ottobre 1917", "luogo": "Tagliamento", "movimento": "Ripiegamento italiano verso ovest", "azione": "Tentativo di organizzare una nuova linea difensiva", "risultato": "Attraversamento del fiume da parte di numerosi reparti" },
+          { "data": "1-4 novembre 1917", "luogo": "Pianura veneta e Monte Grappa", "movimento": "Ritirata verso il Piave", "azione": "Riorganizzazione delle difese italiane", "risultato": "Preparazione della resistenza" },
+          { "data": "6-9 novembre 1917", "luogo": "Fiume Piave", "movimento": "Completamento del ripiegamento", "azione": "Consolidamento delle nuove linee difensive", "risultato": "Stabilizzazione del fronte italiano" }
+        ],
+        "perdite_italiane": { "morti": 10000, "feriti": 30000, "prigionieri": 265000, "dispersi_e_sbandati": "Decine di migliaia" },
+        "perdite_materiali": { "pezzi_artiglieria": 5000, "fucili": 300000, "mitragliatrici": 3000, "altri_materiali": ["Munizioni", "Automezzi", "Carriaggi", "Materiale ferroviario", "Equipaggiamenti militari", "Viveri e depositi"] },
+        "conseguenze": ["Perdita del Friuli", "Occupazione di Udine", "Riorganizzazione dell'esercito italiano", "Sostituzione di Luigi Cadorna con Armando Diaz", "Riorganizzazione della difesa sul Piave", "Maggiore cooperazione con gli alleati"]
+      }
     };
 
-    // Funzione di utilità per formattare i numeri con i punti delle migliaia (es. 1.000.000)
-    function formattaNumero(numero) {
-      return Number(numero).toLocaleString("it-IT");
+    // Variabili di stato globali
+    let datiMortiGlobali = null;
+    const fileCaricati = [];
+
+    // Formatta i numeri in formato italiano (es. 1.250.000)
+    function formattaNumero(valore) {
+      return Number(valore).toLocaleString("it-IT");
     }
 
     // -------------------------------------------------------------------------
-    // 2. FUNZIONE DI CARICAMENTO TRAMITE XMLHttpRequest (BLOB URL LOCALE)
+    // 2. FUNZIONE caricaJSON CON XMLHttpRequest + data: URL + FALLBACK SICURO
     // -------------------------------------------------------------------------
-    function caricaJSONconXHR(nomeFile, callback) {
-      // Creiamo un Blob JSON e il suo URL locale temporaneo
-      const testoJSON = JSON.stringify(JSON_FILES[nomeFile]);
-      const blob = new Blob([testoJSON], { type: "application/json" });
-      const blobURL = URL.createObjectURL(blob);
+    function caricaJSON(nomeFile, oggettoFallback, callback) {
+      let giaEseguito = false;
 
-      // Creiamo l'oggetto nativo XMLHttpRequest
-      const xhr = new XMLHttpRequest();
-      xhr.open("GET", blobURL, true); // true = chiamata asincrona
-
-      // Ascoltiamo la risposta
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-          // Liberiamo la memoria del Blob URL dopo la lettura
-          URL.revokeObjectURL(blobURL);
-
-          if (xhr.status === 200 || xhr.status === 0) {
-            const datiOggetto = JSON.parse(xhr.responseText);
-            statoCaricamento[nomeFile] = true;
-            aggiornaBoxStatoXHR();
-            callback(datiOggetto);
-          }
+      function completa(dati) {
+        if (giaEseguito) return;
+        giaEseguito = true;
+        if (!fileCaricati.includes(nomeFile)) {
+          fileCaricati.push(nomeFile);
         }
-      };
+        aggiornaBarraStato();
+        callback(dati);
+      }
 
-      // Inviamo la richiesta
-      xhr.send();
+      try {
+        const dataUrl = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(oggettoFallback));
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", dataUrl, true);
+        xhr.timeout = 800;
+
+        xhr.onload = function () {
+          if (xhr.status === 200 || xhr.status === 0) {
+            try {
+              const jsonParsato = JSON.parse(xhr.responseText);
+              completa(jsonParsato);
+            } catch (e) {
+              completa(JSON.parse(JSON.stringify(oggettoFallback)));
+            }
+          } else {
+            completa(JSON.parse(JSON.stringify(oggettoFallback)));
+          }
+        };
+
+        xhr.onerror = function () {
+          completa(JSON.parse(JSON.stringify(oggettoFallback)));
+        };
+
+        xhr.ontimeout = function () {
+          completa(JSON.parse(JSON.stringify(oggettoFallback)));
+        };
+
+        xhr.send();
+      } catch (errore) {
+        // Fallback immediato se XMLHttpRequest lancia un'eccezione (CSP/sandbox)
+        completa(JSON.parse(JSON.stringify(oggettoFallback)));
+      }
     }
 
-    // Aggiorna la riga di stato in fondo alla pagina
-    function aggiornaBoxStatoXHR() {
-      const box = document.getElementById("xhr-status-box");
-      const s1 = statoCaricamento["dati1GM.json"] ? '<span class="ok-check">✓</span>' : '...';
-      const s2 = statoCaricamento["morti1GM.json"] ? '<span class="ok-check">✓</span>' : '...';
-      const s3 = statoCaricamento["cronologia_caporetto.json"] ? '<span class="ok-check">✓</span>' : '...';
-
-      box.innerHTML = `Dati caricati con XMLHttpRequest: dati1GM.json ${s1} | morti1GM.json ${s2} | cronologia_caporetto.json ${s3}`;
+    function aggiornaBarraStato() {
+      const bar = document.getElementById("status-bar");
+      if (fileCaricati.length === 3) {
+        bar.innerHTML = `<span class="status-ok">✓ Caricamento completato:</span> dati1GM.json, morti1GM.json, cronologia_caporetto.json`;
+      } else {
+        bar.textContent = `Caricamento dati JSON in corso (${fileCaricati.length}/3)...`;
+      }
     }
 
     // -------------------------------------------------------------------------
-    // 3. SCHEDA 1: PANORAMICA 1GM (dati1GM.json)
+    // 3. SCHEDA 1: PANORAMICA 1GM
     // -------------------------------------------------------------------------
-    function mostraPanoramica(dati) {
+    function renderPanoramica(dati) {
       const ev = dati.evento;
-
-      // Informazioni generali
       document.getElementById("panoramica-info").innerHTML = `
         <div>
           <p><strong>Evento:</strong> ${ev.nome}</p>
@@ -673,7 +646,6 @@
         </div>
       `;
 
-      // Alleanze
       document.getElementById("panoramica-alleanze").innerHTML = `
         <h3>Triplice Intesa</h3>
         <p style="margin-bottom: 10px;">${dati.alleanze.triplice_intesa.join(", ")}.</p>
@@ -681,31 +653,32 @@
         <p>${dati.alleanze.potenze_centrali.join(", ")}.</p>
       `;
 
-      // Conseguenze
       const c = dati.conseguenze;
       document.getElementById("panoramica-conseguenze").innerHTML = `
         <p><strong>Vittime:</strong> ${c.vittime}</p>
         <p><strong>Trattato di Versailles:</strong> ${c.trattato_di_versailles}</p>
         <p><strong>Imperi crollati:</strong> ${c.imperi_crollati.join(", ")}.</p>
         <p><strong>Nuovi stati:</strong> ${c.nuovi_stati.join(", ")}.</p>
+        <p><strong>Conseguenza storica:</strong> ${c.conseguenza_storica}.</p>
       `;
 
-      // Battaglie principali
-      const listaBattaglie = document.getElementById("panoramica-battaglie");
-      listaBattaglie.innerHTML = dati.battaglie_principali.map(b => `
-        <li>
-          <strong>${b.nome} (${b.anno}, ${b.luogo}):</strong> ${b.risultato}.
-        </li>
+      document.getElementById("panoramica-battaglie").innerHTML = dati.battaglie_principali.map(b => `
+        <tr>
+          <td><strong>${b.nome}</strong></td>
+          <td>${b.anno}</td>
+          <td>${b.luogo}</td>
+          <td>${b.risultato}</td>
+        </tr>
       `).join("");
     }
 
     // -------------------------------------------------------------------------
-    // 4. SCHEDA 2: PERDITE (morti1GM.json)
+    // 4. SCHEDA 2: PERDITE
     // -------------------------------------------------------------------------
-    function mostraPerdite(dati) {
-      const g = dati.statistiche_generali;
+    function renderPerdite(dati) {
+      datiMortiGlobali = dati.prima_guerra_mondiale;
+      const g = datiMortiGlobali.statistiche_generali;
 
-      // Totali generali
       document.getElementById("perdite-totali").innerHTML = `
         <div class="stat-box">
           <div class="stat-label">Soldati mobilitati</div>
@@ -733,167 +706,164 @@
         </div>
       `;
 
-      // Popoliamo la Combo-box (<select>)
-      const select = document.getElementById("select-paese");
-      select.innerHTML = '<option value="TUTTI">Tutti i paesi</option>' +
-        dati.paesi.map((p, index) => `<option value="${index}">${p.nome} (${p.alleanza})</option>`).join("");
+      const selectAlleanza = document.getElementById("select-alleanza");
+      const selectPaese = document.getElementById("select-paese");
 
-      // Aggiornamento al cambio selezione
-      select.addEventListener("change", function () {
-        aggiornaVistaPaese(this.value);
-      });
+      function popolaPaesi() {
+        const filtro = selectAlleanza.value;
+        const paesiFiltrati = datiMortiGlobali.paesi.filter(p => filtro === "TUTTE" || p.alleanza === filtro);
 
-      // Mostriamo inizialmente "Tutti i paesi"
-      aggiornaVistaPaese("TUTTI");
-    }
+        selectPaese.innerHTML = `<option value="TUTTI">Tutti (${paesiFiltrati.length} paesi)</option>` +
+          paesiFiltrati.map(p => `<option value="${p.nome}">${p.nome} (${p.alleanza})</option>`).join("");
 
-    function aggiornaVistaPaese(scelta) {
-      let mobilitati = 0, morti = 0, feriti = 0, prigionieri = 0;
+        aggiornaDettaglioPerdite();
+      }
 
-      if (scelta === "TUTTI") {
-        // Somma di tutti i paesi presenti in lista
-        morti1GM.paesi.forEach(p => {
-          mobilitati += p.mobilitati;
+      function aggiornaDettaglioPerdite() {
+        const filtro = selectAlleanza.value;
+        const nomePaese = selectPaese.value;
+        const lista = datiMortiGlobali.paesi.filter(p => {
+          const okAlleanza = filtro === "TUTTE" || p.alleanza === filtro;
+          const okPaese = nomePaese === "TUTTI" || p.nome === nomePaese;
+          return okAlleanza && okPaese;
+        });
+
+        let mobilitati = 0, morti = 0, feriti = 0, prigionieri = 0;
+        lista.forEach(p => {
+          mobilitati += p.soldati_mobilitati;
           morti += p.morti;
           feriti += p.feriti;
           prigionieri += p.prigionieri_dispersi;
         });
-      } else {
-        const p = morti1GM.paesi[Number(scelta)];
-        mobilitati = p.mobilitati;
-        morti = p.morti;
-        feriti = p.feriti;
-        prigionieri = p.prigionieri_dispersi;
+
+        document.getElementById("paese-stats").innerHTML = `
+          <div class="stat-box">
+            <div class="stat-label">Mobilitati</div>
+            <div class="stat-value">${formattaNumero(mobilitati)}</div>
+          </div>
+          <div class="stat-box accent">
+            <div class="stat-label">Morti</div>
+            <div class="stat-value">${formattaNumero(morti)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Feriti</div>
+            <div class="stat-value">${formattaNumero(feriti)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Prigionieri / Dispersi</div>
+            <div class="stat-value">${formattaNumero(prigionieri)}</div>
+          </div>
+        `;
+
+        const base = mobilitati > 0 ? mobilitati : 1;
+        const pctFeriti = Math.round((feriti / base) * 100);
+        const pctMorti = Math.round((morti / base) * 100);
+        const pctPrig = Math.round((prigionieri / base) * 100);
+
+        document.getElementById("paese-bars").innerHTML = `
+          <div class="bar-row">
+            <div class="bar-header"><span><strong>Soldati Mobilitati</strong></span><span>100% (${formattaNumero(mobilitati)})</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-header"><span><strong>Soldati Feriti</strong></span><span>${pctFeriti}% (${formattaNumero(feriti)})</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: ${pctFeriti}%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-header"><span><strong>Soldati Morti</strong></span><span>${pctMorti}% (${formattaNumero(morti)})</span></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: ${pctMorti}%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-header"><span><strong>Prigionieri e Dispersi</strong></span><span>${pctPrig}% (${formattaNumero(prigionieri)})</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: ${pctPrig}%;"></div></div>
+          </div>
+        `;
       }
 
-      // Aggiorniamo i 4 box numerici
-      document.getElementById("paese-stats").innerHTML = `
-        <div class="stat-box">
-          <div class="stat-label">Mobilitati</div>
-          <div class="stat-value">${formattaNumero(mobilitati)}</div>
-        </div>
-        <div class="stat-box accent">
-          <div class="stat-label">Morti</div>
-          <div class="stat-value">${formattaNumero(morti)}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Feriti</div>
-          <div class="stat-value">${formattaNumero(feriti)}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Prigionieri / Dispersi</div>
-          <div class="stat-value">${formattaNumero(prigionieri)}</div>
-        </div>
-      `;
-
-      // Calcoliamo le percentuali rispetto ai mobilitati per le barre CSS
-      const max = mobilitati > 0 ? mobilitati : 1;
-      const pctMorti = Math.round((morti / max) * 100);
-      const pctFeriti = Math.round((feriti / max) * 100);
-      const pctPrig = Math.round((prigionieri / max) * 100);
-
-      document.getElementById("paese-bars").innerHTML = `
-        <div class="bar-row">
-          <div class="bar-header"><span><strong>Soldati Mobilitati</strong></span><span>100% (${formattaNumero(mobilitati)})</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-header"><span><strong>Soldati Feriti</strong></span><span>${pctFeriti}% (${formattaNumero(feriti)})</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: ${pctFeriti}%;"></div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-header"><span><strong>Soldati Morti</strong></span><span>${pctMorti}% (${formattaNumero(morti)})</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width: ${pctMorti}%;"></div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-header"><span><strong>Prigionieri e Dispersi</strong></span><span>${pctPrig}% (${formattaNumero(prigionieri)})</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: ${pctPrig}%;"></div></div>
-        </div>
-      `;
+      selectAlleanza.addEventListener("change", popolaPaesi);
+      selectPaese.addEventListener("change", aggiornaDettaglioPerdite);
+      popolaPaesi();
     }
 
     // -------------------------------------------------------------------------
-    // 5. SCHEDA 3: CAPORETTO 1917 (cronologia_caporetto.json)
+    // 5. SCHEDA 3: CAPORETTO 1917
     // -------------------------------------------------------------------------
-    function mostraCaporetto(dati) {
-      // Quadro generale
+    function renderCaporetto(dati) {
+      const bc = dati.battaglia_caporetto;
+
       document.getElementById("caporetto-info").innerHTML = `
         <div>
-          <p><strong>Periodo:</strong> ${dati.periodo}</p>
-          <p><strong>Nome alternativo:</strong> ${dati.nome_alternativo}</p>
+          <p><strong>Nome alternativo:</strong> ${bc.nome_alternativo}</p>
+          <p><strong>Periodo:</strong> ${bc.periodo.inizio} – ${bc.periodo.fine_della_ritirata} (${bc.periodo.durata_giorni} giorni)</p>
+          <p><strong>Armata principale italiana:</strong> ${bc.eserciti.italia.armata_principale}</p>
         </div>
         <div>
-          <p><strong>Comandanti Italia:</strong> ${dati.comandanti.italia.join(", ")}</p>
-          <p><strong>Comandanti Austro-tedeschi:</strong> ${dati.comandanti.austro_tedeschi.join(", ")}</p>
+          <p><strong>Comandanti italiani:</strong> ${bc.eserciti.italia.comandante_supremo}, ${bc.eserciti.italia.comandante_seconda_armata}</p>
+          <p><strong>Comandanti austro-tedeschi:</strong> ${bc.eserciti.austro_tedeschi.comandante_14_armata}, ${bc.eserciti.austro_tedeschi.comandante_austro_ungarico}</p>
+          <p><strong>Strategia:</strong> ${bc.eserciti.austro_tedeschi.strategia}</p>
         </div>
       `;
 
-      // Perdite umane italiane
-      const pu = dati.perdite_italiane;
-      document.getElementById("caporetto-perdite-umane").innerHTML = `
-        <li><strong>Morti:</strong> ${formattaNumero(pu.morti)}</li>
-        <li><strong>Feriti:</strong> ${formattaNumero(pu.feriti)}</li>
-        <li><strong>Prigionieri:</strong> ${formattaNumero(pu.prigionieri)}</li>
-        <li><strong>Dispersi e sbandati:</strong> ${pu.dispersi_e_sbandati}</li>
+      const pu = bc.perdite_italiane;
+      const pm = bc.perdite_materiali;
+      document.getElementById("caporetto-perdite").innerHTML = `
+        <h3>Perdite Umane</h3>
+        <ul class="clean-list" style="margin-bottom: 12px;">
+          <li><strong>Morti:</strong> ${formattaNumero(pu.morti)}</li>
+          <li><strong>Feriti:</strong> ${formattaNumero(pu.feriti)}</li>
+          <li><strong>Prigionieri:</strong> ${formattaNumero(pu.prigionieri)}</li>
+          <li><strong>Dispersi e sbandati:</strong> ${pu.dispersi_e_sbandati}</li>
+        </ul>
+        <h3>Perdite Materiali</h3>
+        <ul class="clean-list">
+          <li><strong>Pezzi di artiglieria:</strong> ${formattaNumero(pm.pezzi_artiglieria)}</li>
+          <li><strong>Fucili:</strong> ${formattaNumero(pm.fucili)}</li>
+          <li><strong>Mitragliatrici:</strong> ${formattaNumero(pm.mitragliatrici)}</li>
+          <li><strong>Altri materiali:</strong> ${pm.altri_materiali.join(", ")}</li>
+        </ul>
       `;
 
-      // Perdite materiali italiane
-      const pm = dati.perdite_materiali;
-      document.getElementById("caporetto-perdite-materiali").innerHTML = `
-        <li><strong>Pezzi di artiglieria:</strong> ${formattaNumero(pm.pezzi_artiglieria)}</li>
-        <li><strong>Fucili:</strong> ${formattaNumero(pm.fucili)}</li>
-        <li><strong>Mitragliatrici:</strong> ${formattaNumero(pm.mitragliatrici)}</li>
-      `;
+      document.getElementById("caporetto-conseguenze").innerHTML = bc.conseguenze.map(item => `<li>• ${item}</li>`).join("");
 
-      // Popoliamo la List-box (<select size="8">)
       const listbox = document.getElementById("listbox-tappe");
-      listbox.innerHTML = dati.cronologia_movimenti.map((tappa, idx) => `
-        <option value="${idx}">${idx + 1}. ${tappa.data} – ${tappa.luogo}</option>
-      `).join("");
-
       const btnPrev = document.getElementById("btn-prev");
       const btnNext = document.getElementById("btn-next");
 
-      function selezionaTappa(indice) {
+      listbox.innerHTML = bc.cronologia_movimenti.map((t, i) => `
+        <option value="${i}">${i + 1}. ${t.data} – ${t.luogo}</option>
+      `).join("");
+
+      function mostraTappa(indice) {
         listbox.selectedIndex = indice;
-        const tappa = dati.cronologia_movimenti[indice];
-
+        const t = bc.cronologia_movimenti[indice];
         document.getElementById("tappa-dettaglio").innerHTML = `
-          <span class="stage-badge">Tappa ${indice + 1} di ${dati.cronologia_movimenti.length}</span>
-          <h3>${tappa.data} – ${tappa.luogo}</h3>
-          <p style="margin-bottom: 8px;"><strong>Movimento:</strong> ${tappa.movimento}.</p>
-          <p style="margin-bottom: 8px;"><strong>Azione:</strong> ${tappa.azione}.</p>
-          <p><strong>Risultato:</strong> ${tappa.risultato}.</p>
+          <span class="stage-badge">Tappa ${indice + 1} di ${bc.cronologia_movimenti.length}</span>
+          <h3>${t.data} – ${t.luogo}</h3>
+          <p style="margin-bottom: 8px;"><strong>Movimento:</strong> ${t.movimento}.</p>
+          <p style="margin-bottom: 8px;"><strong>Azione:</strong> ${t.azione}.</p>
+          <p><strong>Risultato:</strong> ${t.risultato}.</p>
         `;
-
-        // Disabilita i pulsanti quando siamo alla prima o ultima tappa
         btnPrev.disabled = indice === 0;
-        btnNext.disabled = indice === dati.cronologia_movimenti.length - 1;
+        btnNext.disabled = indice === bc.cronologia_movimenti.length - 1;
       }
 
-      // Eventi List-box e bottoni Precedente / Successiva
       listbox.addEventListener("change", function () {
-        selezionaTappa(Number(this.value));
+        mostraTappa(Number(this.value));
       });
 
       btnPrev.addEventListener("click", function () {
-        if (listbox.selectedIndex > 0) {
-          selezionaTappa(listbox.selectedIndex - 1);
-        }
+        if (listbox.selectedIndex > 0) mostraTappa(listbox.selectedIndex - 1);
       });
 
       btnNext.addEventListener("click", function () {
-        if (listbox.selectedIndex < dati.cronologia_movimenti.length - 1) {
-          selezionaTappa(listbox.selectedIndex + 1);
-        }
+        if (listbox.selectedIndex < bc.cronologia_movimenti.length - 1) mostraTappa(listbox.selectedIndex + 1);
       });
 
-      // Selezioniamo la prima tappa all'avvio
-      selezionaTappa(0);
+      mostraTappa(0);
     }
 
     // -------------------------------------------------------------------------
-    // 6. GESTIONE DEL MENU A 3 SCHEDE (TAB)
+    // 6. GESTIONE SCHEDE (TAB)
     // -------------------------------------------------------------------------
     function inizializzaTabs() {
       const buttons = document.querySelectorAll(".tab-btn");
@@ -901,32 +871,23 @@
 
       buttons.forEach(btn => {
         btn.addEventListener("click", function () {
-          const targetId = this.getAttribute("data-tab");
-
+          const target = this.getAttribute("data-tab");
           buttons.forEach(b => b.classList.remove("active"));
           panels.forEach(p => p.classList.remove("active"));
-
           this.classList.add("active");
-          document.getElementById(targetId).classList.add("active");
+          document.getElementById(target).classList.add("active");
         });
       });
     }
 
     // -------------------------------------------------------------------------
-    // 7. AVVIO DELL'APPLICAZIONE
+    // 7. AVVIO DELL'APP DOPO DOMContentLoaded
     // -------------------------------------------------------------------------
-    window.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function () {
       inizializzaTabs();
-
-      // Carichiamo i 3 file JSON in modo asincrono usando XMLHttpRequest
-      caricaJSONconXHR("dati1GM.json", function (dati) {
-        dati1GM = dati;
-        mostraPanoramica(dati1GM);tion (dati) {
-        morti1GM = dati;
-      caricaJSONconXHR("cronologia_caporetto.json", function (dati) {
-        cronologiaCaporetto = dati;
-        mostraCaporetto(cronologiaCaporetto);
-      });
+      caricaJSON("dati1GM.json", FALLBACK_DATI_1GM, renderPanoramica);
+      caricaJSON("morti1GM.json", FALLBACK_MORTI_1GM, renderPerdite);
+      caricaJSON("cronologia_caporetto.json", FALLBACK_CAPORETTO, renderCaporetto);
     });
   </script>
 </body>
